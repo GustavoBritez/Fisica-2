@@ -1,0 +1,748 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf-8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{color}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Configurar márgenes
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% Configurar encabezado y pie
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Física II - Ingeniería en Sistemas}
+\lhead{TERMODINÁMICA - Ejercicios Resueltos}
+\cfoot{\thepage}
+
+% Colores personalizados
+\definecolor{headercolor}{RGB}{0, 102, 204}
+\definecolor{formulacolor}{RGB}{220, 20, 60}
+\definecolor{conceptcolor}{RGB}{51, 153, 102}
+
+% Definir comando para respuestas destacadas
+\newcommand{\respuesta}[1]{\textcolor{formulacolor}{\textbf{✓ Respuesta: } #1}}
+\newcommand{\concepto}[1]{\textcolor{conceptcolor}{\textbf{💡 Concepto: } #1}}
+
+\title{\textcolor{headercolor}{\huge TERMODINÁMICA - Guía de Problemas Resueltos}}
+\author{Facultad de Tecnología Informática \\ Ingeniería en Sistemas -- Física II}
+\date{2026}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+% ==================== FÓRMULAS FUNDAMENTALES ====================
+\section{Fórmulas Fundamentales}
+
+\subsection{Conversión de Temperaturas}
+\begin{align}
+T(K) &= T(°C) + 273.15 \\
+\Delta T(K) &= \Delta T(°C)
+\end{align}
+
+\subsection{Ley de los Gases Ideales}
+\begin{equation}
+PV = nRT \quad \text{ó} \quad \frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}
+\end{equation}
+
+\subsection{Primera Ley de la Termodinámica}
+\begin{equation}
+Q = \Delta U + W
+\end{equation}
+
+\subsection{Máquinas Térmicas}
+\begin{equation}
+\eta = 1 - \frac{T_C}{T_H} = \frac{W}{Q_H}
+\end{equation}
+
+\subsection{Máquinas Frigoríficas}
+\begin{equation}
+COP = \frac{Q_C}{W} = \frac{T_C}{T_H - T_C}
+\end{equation}
+
+\subsection{Entropía}
+\begin{equation}
+\Delta S = \frac{Q}{T}
+\end{equation}
+
+\newpage
+
+% ==================== EJERCICIO 20 ====================
+\section{EJERCICIO 20: Máquina Frigorífica (Refrigerador)}
+
+\subsection{Enunciado}
+
+Una máquina frigorífica con rendimiento igual a la mitad de una máquina reversible de Carnot, opera entre:
+\begin{itemize}
+    \item Fuente fría: $T_C = 200$ K
+    \item Fuente caliente: $T_H = 400$ K
+    \item Absorbe 600 J de la fuente fría
+\end{itemize}
+
+Calcular: ¿Cuánto calor entrega a la fuente caliente?
+
+\subsection{Conceptos Necesarios}
+
+\concepto{Una máquina frigorífica (refrigerador) es lo opuesto a una máquina térmica:
+\begin{itemize}
+    \item Absorbe calor de algo frío (interior del refrigerador)
+    \item Realiza trabajo para transportarlo (compresor)
+    \item Lo entrega a algo caliente (aire ambiente)
+    \item Su eficiencia se mide con COP (Coefficient of Performance)
+\end{itemize}
+
+Para una máquina de Carnot reversible:
+$$COP_{\text{Carnot}} = \frac{T_C}{T_H - T_C}$$}
+
+\subsection{PASO 1: Calcular COP de una Máquina de Carnot}
+
+\begin{equation}
+COP_{\text{Carnot}} = \frac{T_C}{T_H - T_C} = \frac{200}{400 - 200} = \frac{200}{200} = 1
+\end{equation}
+
+\subsection{PASO 2: Calcular COP de Nuestra Máquina}
+
+Nuestro refrigerador tiene rendimiento = mitad del de Carnot:
+
+\begin{equation}
+COP_{\text{real}} = \frac{1}{2} \times COP_{\text{Carnot}} = \frac{1}{2} \times 1 = 0.5
+\end{equation}
+
+\subsection{PASO 3: Usar la Definición de COP}
+
+\begin{equation}
+COP = \frac{Q_C}{W}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $Q_C = 600$ J (calor absorbido de fuente fría)
+    \item $W = ?$ (trabajo necesario)
+\end{itemize}
+
+\textbf{Despejar W:}
+\begin{equation}
+W = \frac{Q_C}{COP} = \frac{600}{0.5} = 1200 \text{ J}
+\end{equation}
+
+\subsection{PASO 4: Calcular Calor Entregado}
+
+Balance energético en un refrigerador:
+\begin{equation}
+Q_H = Q_C + W
+\end{equation}
+
+Donde $Q_H$ es el calor entregado a la fuente caliente.
+
+\begin{equation}
+Q_H = 600 + 1200 = 1800 \text{ J}
+\end{equation}
+
+\respuesta{Se entrega 1800 J a la fuente caliente}
+
+\subsection{Interpretación}
+
+\concepto{Lo que sucede:
+\begin{itemize}
+    \item Sacamos 600 J del interior del refrigerador (fuente fría)
+    \item Realizamos 1200 J de trabajo (compresor funcionando)
+    \item Total que entregamos al ambiente: $600 + 1200 = 1800$ J
+    \item Por eso el refrigerador calienta el ambiente: entrega MÁS energía de la que extrae del interior
+\end{itemize}}
+
+\newpage
+
+% ==================== EJERCICIO 21 ====================
+\section{EJERCICIO 21: Variación de Entropía - Transferencia de Calor}
+
+\subsection{Enunciado}
+
+Se tienen dos objetos de gran masa:
+\begin{itemize}
+    \item Objeto frío: $T_C = 273$ K
+    \item Objeto caliente: $T_H = 373$ K
+\end{itemize}
+
+Se transfieren espontáneamente 8 J de energía en forma de calor del objeto caliente al frío.
+
+\begin{enumerate}
+    \item Encontrar la variación de entropía de cada objeto y del ``universo''
+    \item Demostrar que es imposible la transferencia inversa (del frío al caliente)
+\end{enumerate}
+
+\subsection{Conceptos Necesarios}
+
+\concepto{La Segunda Ley de la Termodinámica establece que:
+$$\Delta S_{\text{universo}} = \Delta S_{\text{sistema}} + \Delta S_{\text{ambiente}} \geq 0$$
+
+Un proceso es:
+\begin{itemize}
+    \item \textbf{Espontáneo} si $\Delta S_{\text{universo}} > 0$
+    \item \textbf{Imposible} si $\Delta S_{\text{universo}} < 0$
+    \item \textbf{Reversible} si $\Delta S_{\text{universo}} = 0$
+\end{itemize}}
+
+\subsection{PARTE A: Transferencia de Calor (Proceso Real)}
+
+\textbf{Datos:}
+\begin{align}
+Q &= 8 \text{ J (calor que se transfiere)} \\
+T_C &= 273 \text{ K (objeto frío)} \\
+T_H &= 373 \text{ K (objeto caliente)}
+\end{align}
+
+\textbf{Para el objeto frío (recibe calor):}
+\begin{equation}
+\Delta S_C = +\frac{Q}{T_C} = +\frac{8}{273} = +0.0293 \text{ J/K}
+\end{equation}
+
+(Positivo porque gana energía)
+
+\textbf{Para el objeto caliente (pierde calor):}
+\begin{equation}
+\Delta S_H = -\frac{Q}{T_H} = -\frac{8}{373} = -0.0215 \text{ J/K}
+\end{equation}
+
+(Negativo porque pierde energía)
+
+\textbf{Entropía total del universo:}
+\begin{equation}
+\Delta S_{\text{universo}} = \Delta S_C + \Delta S_H = 0.0293 - 0.0215 = +0.0078 \text{ J/K}
+\end{equation}
+
+\respuesta{$\Delta S_C = +0.029$ J/K | $\Delta S_H = -0.021$ J/K | $\Delta S_{\text{universo}} = +0.008$ J/K}
+
+\textbf{Conclusión:} Como $\Delta S_{\text{universo}} > 0$, el proceso ES ESPONTÁNEO. ¡La naturaleza lo permite!
+
+\subsection{PARTE B: Transferencia Inversa (Proceso Imposible)}
+
+Supongamos lo opuesto: que el calor se transfiera del frío al caliente.
+
+\textbf{Para el objeto frío (pierde calor):}
+\begin{equation}
+\Delta S_C = -\frac{8}{273} = -0.0293 \text{ J/K}
+\end{equation}
+
+\textbf{Para el objeto caliente (gana calor):}
+\begin{equation}
+\Delta S_H = +\frac{8}{373} = +0.0215 \text{ J/K}
+\end{equation}
+
+\textbf{Entropía total del universo:}
+\begin{equation}
+\Delta S_{\text{universo}} = -0.0293 + 0.0215 = -0.0078 \text{ J/K}
+\end{equation}
+
+\respuesta{$\Delta S_{\text{universo}} = -0.008$ J/K}
+
+\textbf{Conclusión:} Como $\Delta S_{\text{universo}} < 0$, el proceso es IMPOSIBLE. La Segunda Ley lo prohíbe.
+
+\concepto{Este es el significado profundo de la Segunda Ley:
+\begin{itemize}
+    \item El calor fluye espontáneamente de caliente a frío (aumenta entropía)
+    \item Nunca fluye espontáneamente de frío a caliente (disminuiría entropía)
+    \item La naturaleza siempre prefiere el camino desordenado
+    \item La entropía del universo siempre aumenta
+\end{itemize}}
+
+\newpage
+
+% ==================== EJERCICIO 22 ====================
+\section{EJERCICIO 22: Cambios de Entropía en Cambios de Fase}
+
+\subsection{Enunciado}
+
+Calcule el cambio de entropía producido por:
+\begin{enumerate}
+    \item Al fundir 1 kg de hielo
+    \item Al vaporizar 1 kg de agua por ebullición
+    \item Los cambios en los procesos inversos
+\end{enumerate}
+
+\textit{Datos:}
+\begin{itemize}
+    \item $L_{\text{fus}} = 334$ kJ/kg
+    \item $L_{\text{vap}} = 2253$ kJ/kg
+    \item $T_{\text{fus}} = 273.15$ K
+    \item $T_{\text{vap}} = 373.15$ K
+\end{itemize}
+
+\subsection{Conceptos Necesarios}
+
+\concepto{Durante un cambio de fase (sólido $\to$ líquido $\to$ gas):
+\begin{itemize}
+    \item La temperatura NO cambia
+    \item Se absorbe/libera mucha energía (calor latente)
+    \item Las moléculas se desorganizan más
+    \item $\Delta S = \frac{Q}{T} = \frac{m \times L}{T}$
+\end{itemize}}
+
+\subsection{PARTE A: Fusión del Hielo}
+
+\textbf{Paso 1:} Datos
+\begin{align}
+m &= 1 \text{ kg} \\
+L_{\text{fus}} &= 334,000 \text{ J/kg} \\
+T &= 273.15 \text{ K}
+\end{align}
+
+\textbf{Paso 2:} Energía absorbida
+\begin{equation}
+Q = 1 \times 334,000 = 334,000 \text{ J}
+\end{equation}
+
+\textbf{Paso 3:} Cambio de entropía
+\begin{equation}
+\Delta S_{\text{fus}} = \frac{314,000}{273.15} = 1,223 \text{ J/K}
+\end{equation}
+
+\respuesta{$\Delta S_{\text{fusión}} = 1,223$ J/K}
+
+\subsection{PARTE B: Vaporización del Agua}
+
+\textbf{Paso 1:} Datos
+\begin{align}
+m &= 1 \text{ kg} \\
+L_{\text{vap}} &= 2,253,000 \text{ J/kg} \\
+T &= 373.15 \text{ K}
+\end{align}
+
+\textbf{Paso 2:} Energía absorbida
+\begin{equation}
+Q = 1 \times 2,253,000 = 2,253,000 \text{ J}
+\end{equation}
+
+\textbf{Paso 3:} Cambio de entropía
+\begin{equation}
+\Delta S_{\text{vap}} = \frac{2,253,000}{373.15} = 6,040 \text{ J/K}
+\end{equation}
+
+\respuesta{$\Delta S_{\text{vaporización}} = 6,040$ J/K}
+
+\subsection{PARTE C: Procesos Inversos}
+
+\textbf{Solidificación (líquido $\to$ sólido):}
+\begin{equation}
+\Delta S_{\text{sol}} = -1,223 \text{ J/K}
+\end{equation}
+
+\textbf{Condensación (gas $\to$ líquido):}
+\begin{equation}
+\Delta S_{\text{cond}} = -6,040 \text{ J/K}
+\end{equation}
+
+\respuesta{Solidificación: -1,223 J/K | Condensación: -6,040 J/K}
+
+\subsection{Análisis}
+
+\concepto{Observaciones:
+\begin{itemize}
+    \item La vaporización produce 5 VECES más entropía que la fusión
+    \item En sólido: moléculas están en posiciones fijas (orden máximo)
+    \item En líquido: moléculas pueden moverse (desorden) 
+    \item En gas: moléculas caóticas por todos lados (desorden total)
+    \item Por eso: gas tiene entropia >> líquido > sólido
+\end{itemize}}
+
+\newpage
+
+% ==================== EJERCICIO 23 ====================
+\section{EJERCICIO 23: Procesos Naturales y Aumento de Entropía}
+
+\subsection{Enunciado}
+
+Dar ejemplos y discutir algunos procesos naturales que involucren aumento de entropía. Asegúrese de tener en cuenta todas las partes del sistema. Analice especialmente el caso de los seres vivos.
+
+\subsection{Concepto Clave}
+
+\concepto{La Segunda Ley de la Termodinámica en términos de entropía: 
+$$\Delta S_{\text{universo}} \geq 0$$
+
+NUNCA disminuye. Todos los procesos naturales aumentan la entropía del universo.}
+
+\subsection{EJEMPLOS DE PROCESOS NATURALES}
+
+\subsubsection{1. Mezcla de Gases}
+
+\textbf{Situación:} Abres un perfume en una habitación. Pronto lo hueles en toda la habitación.
+
+\textbf{Análisis:}
+\begin{itemize}
+    \item Inicial: moléculas concentradas en una zona (orden)
+    \item Final: moléculas dispersas por toda la habitación (desorden)
+    \item ¿Se vuelven espontáneamente a la botella? NO
+    \item Razón: $\Delta S > 0$ (la entropía aumentó)
+\end{itemize}
+
+\subsubsection{2. Fricción y Calor}
+
+\textbf{Situación:} Frotas tus manos y se calientan.
+
+\textbf{Análisis:}
+\begin{itemize}
+    \item Trabajo mecánico ordenado se convierte en calor desordenado
+    \item El movimiento organizado de tus manos se vuelve movimiento aleatorio de moléculas
+    \item Entropía: aumenta
+    \item ¿Se vuelven espontáneamente frías? NO (violaría la Segunda Ley)
+\end{itemize}
+
+\subsubsection{3. Expansión Libre}
+
+\textbf{Situación:} Abres una botella de gas comprimido. El gas se expande.
+
+\textbf{Análisis:}
+\begin{itemize}
+    \item Inicial: gas en volumen pequeño (concentrado)
+    \item Final: gas en volumen grande (disperso)
+    \item Entropía aumenta mucho: $\Delta S > 0$
+    \item ¿Se comprime espontáneamente? NO
+\end{itemize}
+
+\subsubsection{4. Enfriamiento de un Objeto Caliente}
+
+\textbf{Situación:} Una tetera caliente en una cocina fría se enfría.
+
+\textbf{Análisis:}
+\begin{itemize}
+    \item Calor fluye de objeto caliente al aire frío
+    \item Sistema: objeto + aire = universo
+    \item Objeto pierde entropía: $\Delta S_{\text{obj}} < 0$
+    \item Aire gana más entropía (porque T es baja): $\Delta S_{\text{aire}} > |\Delta S_{\text{obj}}|$
+    \item Total: $\Delta S_{\text{universo}} > 0$ ✓
+\end{itemize}
+
+\subsection{CASO ESPECIAL: LOS SERES VIVOS}
+
+\subsubsection{La Paradoja Aparente}
+
+\textbf{Observación:} Los seres vivos son altamente organizados. Las moléculas en nuestro cuerpo están ordenadas, no desordenadas. Esto parece violar la Segunda Ley.
+
+\textbf{Resolución:} Debemos contar el sistema COMPLETO:
+
+\concepto{Cuando un ser vivo:
+\begin{itemize}
+    \item Come alimento (moléculas organizadas)
+    \item Respira oxígeno
+    \item Realiza procesos metabólicos
+\end{itemize}
+
+Produce:
+\begin{itemize}
+    \item Desechos (CO$_2$, urea, etc.) (moléculas más desorganizadas)
+    \item Calor (energía dispersa) (máximo desorden)
+    \item Aumento de entropía del ambiente
+\end{itemize}
+
+El aumento de entropía del AMBIENTE es MUCHO MAYOR que la disminución de entropía del organismo.}
+
+\subsubsection{Análisis Cuantitativo}
+
+Aunque un ser vivo disminuye su propia entropía (mediante auto-organización):
+
+\begin{equation}
+\Delta S_{\text{ser vivo}} < 0 \quad \text{(se vuelve más ordenado)}
+\end{equation}
+
+El calor y desechos que produce:
+
+\begin{equation}
+\Delta S_{\text{ambiente}} > |\Delta S_{\text{ser vivo}}|
+\end{equation}
+
+Total:
+\begin{equation}
+\Delta S_{\text{universo}} = \Delta S_{\text{ser vivo}} + \Delta S_{\text{ambiente}} > 0 \quad ✓
+\end{equation}
+
+\textbf{Ejemplo:} Un ser humano produce aproximadamente 100 W de calor constantemente. Este calor se dispersa en el ambiente, aumentando la entropía del universo.
+
+\concepto{CONCLUSIÓN: La vida no viola la Segunda Ley. Los seres vivos son ``máquinas de producir entropía''. Usan energía para organizarse internamente, pero producen suficiente desorden en el ambiente para compensar.}
+
+\newpage
+
+% ==================== EJERCICIO 24 ====================
+\section{EJERCICIO 24: Cambios de Entropía del Sol y la Tierra}
+
+\subsection{Enunciado}
+
+La temperatura de la corona solar es de aproximadamente 5700 K. La temperatura media de la superficie terrestre es de aproximadamente 290 K. ¿Cuál es el cambio de entropía cuando se transfieren 1000 J de energía en forma de radiación desde el Sol a la Tierra?
+
+\subsection{Conceptos Necesarios}
+
+\concepto{El Sol:
+\begin{itemize}
+    \item Es la fuente de calor
+    \item PIERDE energía en forma de radiación
+    \item Piensa en él como una reserva térmica a 5700 K
+\end{itemize}
+
+La Tierra:
+\begin{itemize}
+    \item RECIBE la radiación solar
+    \item Se calienta (aunque sea poco con 1000 J)
+    \item Está a 290 K (es fría comparada con el Sol)
+\end{itemize}}
+
+\subsection{PASO 1: Identificar Datos}
+
+\begin{align}
+Q &= 1000 \text{ J (energía transferida)} \\
+T_{\text{Sol}} &= 5700 \text{ K} \\
+T_{\text{Tierra}} &= 290 \text{ K}
+\end{align}
+
+\subsection{PASO 2: Cambio de Entropía del Sol}
+
+El Sol pierde 1000 J de energía:
+
+\begin{equation}
+\Delta S_{\text{Sol}} = -\frac{Q}{T_{\text{Sol}}} = -\frac{1000}{5700} = -0.175 \text{ J/K}
+\end{equation}
+
+(Negativa porque el Sol pierde energía)
+
+\subsection{PASO 3: Cambio de Entropía de la Tierra}
+
+La Tierra gana 1000 J de energía:
+
+\begin{equation}
+\Delta S_{\text{Tierra}} = +\frac{Q}{T_{\text{Tierra}}} = +\frac{1000}{290} = +3.448 \text{ J/K}
+\end{equation}
+
+(Positiva porque la Tierra gana energía)
+
+\subsection{PASO 4: Cambio Total de Entropía del Universo}
+
+\begin{equation}
+\Delta S_{\text{universo}} = \Delta S_{\text{Sol}} + \Delta S_{\text{Tierra}} = -0.175 + 3.448 = +3.273 \text{ J/K}
+\end{equation}
+
+\respuesta{$\Delta S_{\text{Sol}} = -0.175$ J/K | $\Delta S_{\text{Tierra}} = +3.448$ J/K | $\Delta S_{\text{universo}} = +3.273$ J/K}
+
+\subsection{Análisis e Interpretación}
+
+\concepto{Observaciones importantes:
+
+\begin{enumerate}
+    \item \textbf{La entropía del universo siempre aumenta}: $\Delta S > 0$ ✓
+    
+    \item \textbf{El Sol pierde menos entropía de la que gana la Tierra}
+        \begin{itemize}
+            \item Pérdida del Sol: 0.175 J/K
+            \item Ganancia de la Tierra: 3.448 J/K
+            \item Razón: La misma cantidad de calor en lugar frío produce MÁS incremento de entropía
+        \end{itemize}
+    
+    \item \textbf{¿Por qué?} Porque la entropía es $\Delta S = \frac{Q}{T}$
+        \begin{itemize}
+            \item En el Sol (caliente): cambia poco porque T es grande
+            \item En la Tierra (fría): cambia mucho porque T es pequeña
+            \item Mismo Q, pero T muy diferente → $\Delta S$ muy diferente
+        \end{itemize}
+    
+    \item \textbf{Conclusión física}: La radiación solar es lo que mantiene la vida en la Tierra. La energía del Sol llega a la Tierra y eventualmente se disipa como calor radiado al espacio, aumentando la entropía del universo. Este es el motor de toda la vida en la Tierra.
+\end{enumerate}}
+
+\newpage
+
+% ==================== EJERCICIO 25 ====================
+\section{EJERCICIO 25: Probabilidad, Dados y Entropía}
+
+\subsection{Enunciado}
+
+Si se arrojan 2 dados:
+\begin{enumerate}
+    \item ¿Cuántas formas posibles existen para obtener ``12''?
+    \item ¿Cuántas formas posibles existen para obtener ``7''?
+    \item Discutir su relación con la entropía
+\end{enumerate}
+
+\subsection{Conceptos Necesarios}
+
+\concepto{La definición estadística de entropía de Boltzmann:
+$$S = k \ln(W)$$
+
+Donde:
+\begin{itemize}
+    \item $S$ = entropía
+    \item $k$ = constante de Boltzmann = $1.38 \times 10^{-23}$ J/K
+    \item $W$ = número de configuraciones microscópicas posibles (microestados)
+    \item $\ln$ = logaritmo natural
+\end{itemize}
+
+Significado: Estados más probables = más formas de hacerlo = mayor W = mayor entropía.}
+
+\subsection{PARTE A: Formas de Obtener 12}
+
+\textbf{¿Qué suma da 12?} Solo: $6 + 6 = 12$
+
+\textbf{¿De cuántas formas?}
+\begin{itemize}
+    \item Dado 1 = 6, Dado 2 = 6
+    \item Es la única forma
+\end{itemize}
+
+\respuesta{$W_{12} = 1$}
+
+\subsection{PARTE B: Formas de Obtener 7}
+
+\textbf{¿Qué sumas dan 7?}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Combinación} & \textbf{Formas} \\
+\hline
+1 + 6 & (1,6) o (6,1) = 2 formas \\
+\hline
+2 + 5 & (2,5) o (5,2) = 2 formas \\
+\hline
+3 + 4 & (3,4) o (4,3) = 2 formas \\
+\hline
+\textbf{Total} & \textbf{6 formas} \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Detallado:}
+\begin{enumerate}
+    \item (1, 6)
+    \item (6, 1)
+    \item (2, 5)
+    \item (5, 2)
+    \item (3, 4)
+    \item (4, 3)
+\end{enumerate}
+
+\respuesta{$W_7 = 6$}
+
+\subsection{PARTE C: Comparación de Probabilidades}
+
+\textbf{Si arrojamos los dados muchas veces:}
+
+\begin{align}
+P(12) &= \frac{W_{12}}{W_{\text{total}}} = \frac{1}{36} = 0.0278 \\
+P(7) &= \frac{W_7}{W_{\text{total}}} = \frac{6}{36} = 0.167
+\end{align}
+
+\textbf{Conclusión:} Es 6 veces más probable obtener 7 que obtener 12.
+
+\subsection{PARTE D: Relación con Entropía}
+
+\concepto{Este es un ejemplo perfecto del concepto de entropía:
+
+\begin{enumerate}
+    \item \textbf{Estado ``12'':}
+        \begin{itemize}
+            \item Altamente ordenado
+            \item Solo 1 forma de hacerlo
+            \item $W = 1$ → muy poco probable
+            \item $S = k \ln(1) = 0$ → mínima entropía
+            \item Comparable a: todo el aire en una habitación concentrado en una esquina
+        \end{itemize}
+    
+    \item \textbf{Estado ``7'':}
+        \begin{itemize}
+            \item Más desorganizado
+            \item 6 formas diferentes
+            \item $W = 6$ → mucho más probable
+            \item $S = k \ln(6) = 1.79 \times 10^{-23}$ J/K → mayor entropía
+            \item Comparable a: aire repartido uniformemente en la habitación
+        \end{itemize}
+    
+    \item \textbf{¿Cuál es más probable?}
+        \begin{itemize}
+            \item ``7'' es 6 veces más probable
+            \item Porque hay MÁS FORMAS de hacerlo
+            \item La naturaleza prefiere lo probable (mayor entropía)
+            \item Por eso vemos ``7'' mucho más que ``12''
+        \end{itemize}
+    
+    \item \textbf{Moraleja:}
+        \begin{itemize}
+            \item Entropía = medida del número de formas
+            \item Mayor número de formas = mayor entropía = más probable
+            \item La Segunda Ley: el universo evoluciona hacia estados más probables
+            \item Por eso los procesos irreversibles: tienen MUCHO más formas de ocurrir
+        \end{itemize}
+\end{enumerate}}
+
+\newpage
+
+% ==================== TABLA RESUMEN ====================
+\section{Tabla Resumen de Ejercicios}
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Ejercicio} & \textbf{Tema} & \textbf{Respuesta Principal} \\
+\hline
+20 & Máquina frigorífica & 1800 J \\
+\hline
+21 & Entropía y 2ª Ley & $\Delta S_U = +0.008$ J/K \\
+\hline
+22 & Cambios de fase & Fusión: 1223 J/K; Vaporización: 6040 J/K \\
+\hline
+23 & Procesos naturales & Análisis cualitativo \\
+\hline
+24 & Entropía Sol-Tierra & $\Delta S = +3.273$ J/K \\
+\hline
+25 & Probabilidad y entropía & $W_{12}=1$; $W_7=6$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ==================== CONSEJOS ====================
+\section{Consejos Prácticos Finales}
+
+\begin{enumerate}
+    \item \textbf{Siempre en Kelvin:} Si ves temperaturas en Celsius, convierte INMEDIATAMENTE a Kelvin
+    
+    \item \textbf{Signos importan:}
+        \begin{itemize}
+            \item Calor recibido: Q > 0
+            \item Calor liberado: Q < 0
+            \item Trabajo realizado por sistema: W > 0
+            \item Trabajo hecho sobre sistema: W < 0
+        \end{itemize}
+    
+    \item \textbf{Entropía:}
+        \begin{itemize}
+            \item Aumenta siempre en procesos espontáneos
+            \item Mide el desorden
+            \item $\Delta S_{\text{universo}} \geq 0$ (SIEMPRE)
+        \end{itemize}
+    
+    \item \textbf{Máquinas térmicas vs frigoríficas:}
+        \begin{itemize}
+            \item Máquina térmica: convierte calor en trabajo
+            \item Frigorífica: usa trabajo para transportar calor
+            \item Son opuestas
+        \end{itemize}
+    
+    \item \textbf{Verifica siempre:} ¿Tiene sentido? ¿Las unidades son correctas?
+\end{enumerate}
+
+\hrule
+
+\vspace{1cm}
+
+\noindent
+\textbf{Compilación Completa:} Ejercicios 20, 21, 22, 23, 24 y 25 \\
+\textbf{Fecha:} 2026 \\
+\textbf{Materia:} Física II -- Ingeniería en Sistemas
+
+\end{document}
